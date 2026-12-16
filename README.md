@@ -132,13 +132,100 @@ Não repita nomes em `order`. Seções sem conteúdo são omitidas, incluindo av
 
 Imagens têm `src`, `alt` e `illustrative`. Use URLs próprias autorizadas ou os endereços de assets do projeto. Imagens reais: `illustrative: false`. Imagens conceituais: `true`. Preencha descrições alternativas claras. Evite arquivos enormes. A foto principal carrega prioritariamente; as demais carregam conforme a navegação.
 
-O layout base é dividido em texto e foto; não inclui editor de composição, galeria antes/depois, tabela de preços ou mapa. Outros nichos reutilizam a estrutura com seus próprios textos e serviços, sem presets que atribuam serviços não verificados.
+O layout base é dividido em texto e foto e suporta os 20 módulos abaixo, incluindo antes/depois, portfólio e preços. Não há editor de composição ou mapa interativo. Outros nichos reutilizam a estrutura com seus próprios textos e serviços, sem presets que atribuam serviços não verificados.
+
+### Os 20 módulos do template universal
+
+| Seção | Chave JSON | Dados / ativação automática | Prioridade |
+| --- | --- | --- | --- |
+| Top Bar | `topBar` | `location`, `contact.phone`, `location.businessHours`; omite contatos/horários ausentes | Alta |
+| Header | `header` | Marca, navegação apenas para seções visíveis e orçamento | Obrigatória |
+| Hero | `hero` | `content.hero` | Obrigatória |
+| Trust Bar | `trustBar` | `content.trustBar`; cada indicador precisa de fonte HTTPS | Alta |
+| Services | `services` | `content.services`; oculta sem serviços | Obrigatória |
+| About Us | `about` | `content.about`; oculta quando `null` | Alta |
+| Why Choose Us | `benefits` | `content.benefits`; oculta quando vazio | Alta |
+| How It Works | `process` | `content.process`; oculta quando vazio | Alta |
+| Before & After | `beforeAfter` | Pares reais em `content.beforeAfter`; duas fotos não ilustrativas | Opcional |
+| Our Work | `ourWork` | `content.ourWork`; apenas fotos de trabalhos reais | Opcional |
+| Customer Reviews | `reviews` | `content.reviews`; só avaliações autênticas com fonte | Alta |
+| Meet Our Team | `team` | `content.team`; membros reais com foto não ilustrativa | Opcional |
+| Service Areas | `serviceAreas` | `location.serviceAreas`; oculta quando vazio | Obrigatória |
+| Pricing & Packages | `pricing` | `content.pricing`; preço numérico real, moeda e condições | Opcional |
+| Special Offers | `offers` | `content.offers`; somente ofertas vigentes na data de carregamento | Opcional |
+| FAQ | `faq` | `content.faq`; oculta quando vazio | Alta |
+| Quote Form | `quoteForm` | `content.quoteForm`; prévia desativada na demo, destino externo/contatos na produção | Obrigatória |
+| Final CTA | `finalCTA` | `content.finalCTA` | Obrigatória |
+| Footer | `footer` | Empresa, contatos, horários e `footer.legalLinks` reais | Obrigatória |
+| Mobile Sticky CTA | `mobileCTA` | Orçamento; ligação apenas se houver telefone real | Alta |
+
+As prioridades são recomendações de composição, não uma obrigação de mostrar dados ausentes. Todos os módulos podem ser desativados individualmente. Dados insuficientes sempre prevalecem sobre `enabled: true`: isso **não** cria avaliações, preços, fotos ou seções vazias.
+
+### Ativar, desativar e ordenar
+
+`sections.enabled` controla os 20 módulos; chaves omitidas são consideradas habilitadas. `sections.hidden` também pode ocultar qualquer módulo e tem precedência sobre `enabled`. As seções de conteúdo precisam estar em `sections.order`, na ordem desejada. Se omitir `order`, o schema usa todas as 15 seções de conteúdo na ordem universal.
+
+Top Bar, Header e Hero permanecem no topo; Footer e Mobile Sticky CTA mantêm suas posições próprias. Não adicione essas cinco chaves em `order`.
+
+```json
+"sections": {
+  "order": ["trustBar", "services", "about", "benefits", "process", "beforeAfter", "ourWork", "reviews", "team", "serviceAreas", "pricing", "offers", "faq", "quoteForm", "finalCTA"],
+  "enabled": {
+    "topBar": true,
+    "header": true,
+    "hero": true,
+    "team": false,
+    "mobileCTA": true
+  },
+  "hidden": []
+}
+```
+
+Para remover a equipe e as promoções de todos os sites, use este `patch.json`:
+
+```json
+{"sections": {"enabled": {"team": false, "offers": false}}}
+```
+
+Execute `bun run businesses patch patch.json --dry-run`, depois `bun run businesses patch patch.json`. Para trocar a ordem global, forneça o array completo de `order` no patch: arrays são substituídos por inteiro.
+
+### Formatos dos novos blocos
+
+Os exemplos abaixo descrevem **apenas o formato**, não informações para publicar. Substitua todos os valores de exemplo por dados reais autorizados. Acrescente os blocos dentro de `content`:
+
+```json
+{
+  "trustBar": [{"label": "Indicador confirmado", "value": "Valor confirmado", "sourceUrl": "https://example.com/fonte"}],
+  "beforeAfter": [{
+    "title": "Nome do trabalho", "description": "Descrição aprovada",
+    "before": {"src": "https://example.com/antes.jpg", "alt": "Descrição antes", "illustrative": false},
+    "after": {"src": "https://example.com/depois.jpg", "alt": "Descrição depois", "illustrative": false}
+  }],
+  "ourWork": [{"title": "Trabalho realizado", "description": "Descrição aprovada", "image": {"src": "https://example.com/trabalho.jpg", "alt": "Descrição do trabalho", "illustrative": false}}],
+  "team": [{"name": "Nome autorizado", "role": "Cargo", "bio": "Apresentação aprovada", "image": {"src": "https://example.com/equipe.jpg", "alt": "Retrato autorizado", "illustrative": false}}],
+  "pricing": [{"name": "Pacote aprovado", "description": "Descrição", "amount": 150, "currency": "USD", "qualifier": "Condições do preço aprovado", "features": ["Item incluído"]}],
+  "offers": [{"title": "Promoção aprovada", "description": "Benefício real", "terms": "Condições completas", "startsAt": "2027-01-01T00:00:00Z", "expiresAt": "2027-02-01T00:00:00Z"}],
+  "quoteForm": {"headline": "Request a quote", "description": "Tell us about your home."}
+}
+```
+
+Os US$ 150 acima são exclusivamente um exemplo de formato, não um preço recomendado ou atribuído à empresa. Use `[]` em preços e promoções quando não houver informações reais. `amount` não aceita negativos. `startsAt` pode ser `null` (sem início programado); `expiresAt` é obrigatório. Ofertas futuras e expiradas são ocultadas; a validade é conferida ao carregar a página, não por um serviço de agendamento. Recarregue para atualizar uma página mantida aberta.
+
+A comparação antes/depois usa fotos lado a lado, com rótulos acessíveis. Se um dos lados for ilustrativo, o par é omitido; sem pares autênticos, toda a seção desaparece. Marcar `illustrative: false` não verifica a autenticidade: essa revisão é sua responsabilidade. A mesma regra vale para portfólio e equipe. Na demonstração inicial esses blocos ficam vazios, sem conteúdo fictício apresentado como real.
+
+Horários são uma lista de textos em `location.businessHours`, por exemplo `[]` quando desconhecidos. Links legais ficam na raiz:
+
+```json
+"footer": {"legalLinks": [{"label": "Privacy Policy", "url": "https://seu-dominio.com/privacy"}]}
+```
+
+Só inclua políticas realmente existentes e aprovadas. O template não gera termos legais automaticamente.
 
 ## 6. Demonstração, orçamento e produção
 
 ### Demonstração
 
-Use `"mode": "demo"`. A página recebe `noindex, nofollow`, aviso discreto e identificação de empresa fictícia no exemplo. O botão de orçamento abre uma **prévia com campos desativados**: nada é enviado, armazenado ou apresentado como recebido.
+Use `"mode": "demo"`. A página recebe `noindex, nofollow`, aviso discreto e identificação de empresa fictícia no exemplo. A seção Quote Form e o botão de orçamento exibem uma **prévia com campos desativados**: nome, telefone, e-mail, ZIP, serviço, data e detalhes. Nada é enviado, armazenado ou apresentado como recebido.
 
 Para expirar em sete dias, defina uma data ISO UTC real em `demo.expiresAt`, por exemplo `"2026-12-23T17:00:00Z"`. `null` significa sem expiração. A validade é uma apresentação no navegador, **não um bloqueio seguro de acesso**. Use o patch para atualizar datas em lote. O manifesto identifica previews expiradas.
 
@@ -180,6 +267,7 @@ src/data/businesses/*.json       Dados por empresa
 src/lib/business-schema.ts      Contrato e regras
 src/lib/businesses.ts           Descoberta dos JSONs e SEO
 src/components/business-site.tsx Layout único compartilhado
+src/components/universal-sections.tsx Módulos adicionais e orçamento
 src/routes/index.tsx            Página inicial
 src/routes/demo.$slug.tsx        Página por empresa
 src/styles.css                  Estilos e temas

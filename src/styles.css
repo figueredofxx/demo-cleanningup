@@ -361,3 +361,52 @@ details p { font-size: 12px; line-height: 1.9; margin: 0 0 22px; }
   .quote-dialog { padding: 30px 23px; }
 }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
+
+/* Universal optional modules */
+.announcement a { color: var(--primary-foreground); text-decoration: underline; text-underline-offset: 3px; margin-left: 10px; }
+.top-hours { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 12px; }
+.trust-module { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; padding-block: 28px; border-block: 1px solid var(--border); }
+.trust-module a { display: flex; align-items: center; gap: 13px; color: var(--primary); }
+.trust-module strong { display: block; font-size: 17px; font-family: var(--display-font); }
+.trust-module small { display: block; font-size: 10px; color: var(--muted-foreground); margin-top: 3px; }
+.comparison-grid,.portfolio-grid,.pricing-grid,.offer-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin-top: 35px; }
+.comparison-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.comparison-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.comparison-pair figure { position: relative; margin: 0; }
+.comparison-pair img,.portfolio-grid img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; }
+.comparison-pair figcaption { position: absolute; bottom: 8px; left: 8px; background: var(--background); color: var(--primary); font-size: 10px; font-weight: 600; padding: 5px 10px; border-radius: 3px; }
+.portfolio-grid h3 { margin-top: 20px; }
+.comparison-grid p,.portfolio-grid p,.pricing-grid p,.offer-grid p { font-size: 12px; line-height: 1.8; }
+.team-module { background: var(--secondary); }
+.team-module img { aspect-ratio: 1; }
+.team-role { font-size: 11px; color: var(--primary); font-weight: 600; }
+.pricing-grid article,.offer-grid article { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 5px; padding: 28px; }
+.package-price { font-family: var(--display-font); font-size: 35px; letter-spacing: -1px; color: var(--primary); margin-top: 16px; }
+.pricing-grid small,.offer-grid small { font-size: 10px; color: var(--muted-foreground); line-height: 1.7; }
+.pricing-grid ul { list-style: none; padding: 0; margin: 25px 0; }
+.pricing-grid li { display: flex; gap: 10px; font-size: 12px; line-height: 1.8; margin-bottom: 10px; }
+.pricing-grid li svg { color: var(--primary); flex-shrink: 0; margin-top: 3px; }
+.pricing-grid .button,.offer-grid .button { margin-top: auto; }
+.offer-label { font-size: 9px; letter-spacing: 1px; font-weight: 700; color: var(--primary); margin-bottom: 15px; }
+.offer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.offer-grid article { background: var(--secondary); }
+.offer-grid small { margin-bottom: 20px; }
+.offer-grid .offer-terms { border-top: 1px solid var(--border); padding-top: 15px; font-size: 10px; }
+.quote-module { display: grid; grid-template-columns: 1fr 1.2fr; gap: 70px; align-items: start; }
+.quote-module>div>p { font-size: 13px; line-height: 1.9; }
+.inline-quote { background: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 25px; }
+.inline-quote .quote-preview { grid-template-columns: 1fr 1fr; }
+.quote-wide { grid-column: 1/-1; }
+.quote-preview textarea { font: inherit; font-size: 12px; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 4px; background: var(--background); padding: 12px; width: 100%; resize: vertical; }
+.quote-notice { font-size: 11px; line-height: 1.8; color: var(--muted-foreground); margin: 0 0 12px; }
+.footer-legal { grid-column: 1/-1; display: flex; gap: 25px; }
+.footer .footer-legal a { margin: 0; }
+.footer-hours p { font-size: 11px; line-height: 1.8; margin: 0; }
+@media(max-width:760px) {
+  .top-hours { display: none; }
+  .announcement { flex-wrap: wrap; min-height: 32px; height: auto; padding: 6px 14px; }
+  .trust-module { gap: 20px; justify-content: flex-start; }
+  .comparison-grid,.portfolio-grid,.pricing-grid,.offer-grid,.quote-module { grid-template-columns: 1fr; gap: 25px; }
+  .inline-quote { padding: 20px; }
+  .inline-quote .quote-preview { grid-template-columns: 1fr; }
+}

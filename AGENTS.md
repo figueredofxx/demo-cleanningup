@@ -35,3 +35,5 @@ use the editor.
 - Demo quote controls are disabled previews and never submit; production points to a client-configured HTTPS quote page or verified direct contacts, avoiding fake delivery and unnecessary persistence.
 - Keep the bulk CLI schema-compatible and validate the full proposed batch before writing; object patches merge while arrays replace to make changes predictable.
 - Maintain semantic CSS tokens and four theme presets in `src/styles.css`; brand overrides use oklch values to preserve the design system.
+- The universal template has 20 module keys, with fixed chrome controlled by `sections.enabled`/`hidden` and body modules ordered by `sections.order`; data availability always overrides forced visibility to prevent empty or misleading sections.
+- Optional module rendering lives in `universal-sections.tsx`; before/after, portfolio and team require non-illustrative images, and special offers render only inside their UTC validity interval to preserve integrity.

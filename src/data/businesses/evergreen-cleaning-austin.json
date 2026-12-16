@@ -30,7 +30,8 @@
       "Pflugerville",
       "Georgetown",
       "Leander"
-    ]
+    ],
+    "businessHours": []
   },
   "content": {
     "hero": {
@@ -138,19 +139,59 @@
     "finalCTA": {
       "headline": "A fresh home is a fresh start.",
       "description": "Less cleaning. More living. Let’s make room for what matters."
+    },
+    "trustBar": [],
+    "beforeAfter": [],
+    "ourWork": [],
+    "team": [],
+    "pricing": [],
+    "offers": [],
+    "quoteForm": {
+      "headline": "Your fresh start begins here.",
+      "description": "A little less cleaning. A little more living. Preview your next step below."
     }
   },
   "sections": {
     "order": [
+      "trustBar",
       "benefits",
       "services",
       "about",
       "process",
+      "beforeAfter",
+      "ourWork",
+      "reviews",
+      "team",
       "serviceAreas",
+      "pricing",
+      "offers",
       "faq",
+      "quoteForm",
       "finalCTA"
     ],
-    "hidden": []
+    "hidden": [],
+    "enabled": {
+      "topBar": true,
+      "header": true,
+      "hero": true,
+      "trustBar": true,
+      "benefits": true,
+      "services": true,
+      "about": true,
+      "process": true,
+      "beforeAfter": true,
+      "ourWork": true,
+      "reviews": true,
+      "team": true,
+      "serviceAreas": true,
+      "pricing": true,
+      "offers": true,
+      "faq": true,
+      "quoteForm": true,
+      "finalCTA": true,
+      "footer": true,
+      "mobileCTA": true
+    }
   },
   "seo": {
     "title": "Evergreen Cleaning | House Cleaning in Austin, TX — Design Concept",
@@ -160,5 +201,8 @@
   "demo": {
     "showPreviewNotice": true,
     "expiresAt": null
+  },
+  "footer": {
+    "legalLinks": []
   }
 }
