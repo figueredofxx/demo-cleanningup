@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Evergreen Cleaning",
+    "slug": "evergreen-cleaning-austin",
+    "url": "http://localhost:8080/demo/evergreen-cleaning-austin",
+    "mode": "demo",
+    "status": "valid",
+    "expiresAt": null
+  }
+]

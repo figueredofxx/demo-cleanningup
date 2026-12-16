@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Home Services architecture
+- Keep business data in `src/data/businesses/*.json`, discovered by Vite glob and validated with the shared Zod schema, so adding clients needs no route edits.
+- Use `BusinessSite` as the shared landing page and `/demo/$slug` as the business route; keep business-specific content out of layout code.
+- Demo quote controls are disabled previews and never submit; production points to a client-configured HTTPS quote page or verified direct contacts, avoiding fake delivery and unnecessary persistence.
+- Keep the bulk CLI schema-compatible and validate the full proposed batch before writing; object patches merge while arrays replace to make changes predictable.
+- Maintain semantic CSS tokens and four theme presets in `src/styles.css`; brand overrides use oklch values to preserve the design system.

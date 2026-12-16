@@ -1,0 +1,164 @@
+{
+  "schemaVersion": "1.0",
+  "id": "evergreen-concept",
+  "slug": "evergreen-cleaning-austin",
+  "mode": "demo",
+  "industry": "house-cleaning",
+  "locale": "en-US",
+  "business": {
+    "name": "Evergreen Cleaning",
+    "shortName": "evergreen",
+    "tagline": "A fresh home. A fresh start.",
+    "description": "Thoughtful home cleaning, designed around your life. A house-cleaning website concept for Austin, Texas."
+  },
+  "branding": {
+    "theme": "fresh-clean",
+    "fontPreset": "editorial"
+  },
+  "contact": {
+    "phone": null,
+    "email": null,
+    "quoteUrl": null
+  },
+  "location": {
+    "city": "Austin",
+    "state": "TX",
+    "serviceAreas": [
+      "Austin",
+      "Round Rock",
+      "Cedar Park",
+      "Pflugerville",
+      "Georgetown",
+      "Leander"
+    ]
+  },
+  "content": {
+    "hero": {
+      "eyebrow": "HOUSE CLEANING IN AUSTIN, TX",
+      "headline": "A clean home.",
+      "emphasis": "More room for life.",
+      "description": "Come home to a space that feels as good as it looks. Thoughtful house cleaning that gives you back time for what matters most.",
+      "primaryCTA": "Get a Free Quote",
+      "secondaryCTA": "Explore Our Services",
+      "image": {
+        "src": "/__l5e/assets-v1/e9cfc516-f6b5-4e7b-a4c2-6f1fef2e14a4/clean-living.png",
+        "alt": "Sunlit living room with a cream sofa, oak table and fresh flowers",
+        "illustrative": true
+      }
+    },
+    "services": [
+      {
+        "name": "Recurring Cleaning",
+        "description": "A fresh, welcoming home on a schedule that fits your life. Let the everyday upkeep be one less thing on your list.",
+        "icon": "home",
+        "image": {
+          "src": "/__l5e/assets-v1/e9cfc516-f6b5-4e7b-a4c2-6f1fef2e14a4/clean-living.png",
+          "alt": "Bright and tidy residential living room",
+          "illustrative": true
+        }
+      },
+      {
+        "name": "Deep Cleaning",
+        "description": "A little extra attention, from kitchen corners to bathroom tiles. A thorough refresh for the spaces you love.",
+        "icon": "sparkles",
+        "image": {
+          "src": "/__l5e/assets-v1/f7aefe3d-3eb9-4ee5-b325-5a4dbe44e07f/clean-kitchen.png",
+          "alt": "Spotless kitchen with light cabinets and marble countertop",
+          "illustrative": true
+        }
+      },
+      {
+        "name": "Move-In & Move-Out",
+        "description": "Close one chapter and begin the next with a clean slate. A fresh space for your next big move.",
+        "icon": "key",
+        "image": {
+          "src": "/__l5e/assets-v1/e9cfc516-f6b5-4e7b-a4c2-6f1fef2e14a4/clean-living.png",
+          "alt": "Welcoming clean interior ready for a new beginning",
+          "illustrative": true
+        }
+      }
+    ],
+    "about": {
+      "eyebrow": "A LITTLE CARE GOES A LONG WAY",
+      "headline": "Your home is personal.\nYour cleaning should be, too.",
+      "description": "Life gets busy. Your home should be the place where you can slow down, not another thing on your to-do list. Our concept is simple: a thoughtful clean, a comfortable space, and more time to enjoy being home.",
+      "image": {
+        "src": "/__l5e/assets-v1/f7aefe3d-3eb9-4ee5-b325-5a4dbe44e07f/clean-kitchen.png",
+        "alt": "Light-filled home kitchen with natural oak accents",
+        "illustrative": true
+      }
+    },
+    "benefits": [
+      {
+        "title": "A clean that fits your life",
+        "description": "Choose the kind of clean your home needs."
+      },
+      {
+        "title": "Care in the little things",
+        "description": "Thoughtful attention to your everyday spaces."
+      },
+      {
+        "title": "More time for you",
+        "description": "Less on your to-do list. More room for life."
+      }
+    ],
+    "process": [
+      {
+        "title": "Tell us about your home",
+        "description": "Share your space, your priorities, and the type of clean you have in mind."
+      },
+      {
+        "title": "Find your perfect fit",
+        "description": "Discuss your cleaning needs and choose a time that works for you."
+      },
+      {
+        "title": "Enjoy coming home",
+        "description": "Make room for the people, moments, and little things you love."
+      }
+    ],
+    "reviews": [],
+    "faq": [
+      {
+        "question": "What type of cleaning is right for my home?",
+        "answer": "Recurring cleaning is designed for regular upkeep. Deep cleaning offers a more thorough refresh, while move-in and move-out cleaning focuses on a change of home. These are example services; the final service list will be confirmed by the business."
+      },
+      {
+        "question": "How much does a house cleaning cost?",
+        "answer": "A personalized quote can take into account your home’s size, condition, and cleaning needs. No cleaning prices have been provided for this concept."
+      },
+      {
+        "question": "Do I need to be home during the cleaning?",
+        "answer": "Access arrangements will be confirmed directly with the business before scheduling. This preview does not accept bookings."
+      },
+      {
+        "question": "Which areas do you serve?",
+        "answer": "Austin and nearby communities are shown as illustrative service areas. The business will confirm actual coverage before launch."
+      }
+    ],
+    "finalCTA": {
+      "headline": "A fresh home is a fresh start.",
+      "description": "Less cleaning. More living. Let’s make room for what matters."
+    }
+  },
+  "sections": {
+    "order": [
+      "benefits",
+      "services",
+      "about",
+      "process",
+      "serviceAreas",
+      "faq",
+      "finalCTA"
+    ],
+    "hidden": []
+  },
+  "seo": {
+    "title": "Evergreen Cleaning | House Cleaning in Austin, TX — Design Concept",
+    "description": "Explore a thoughtful house-cleaning website concept for Austin, Texas. Recurring, deep and move-out cleaning. Fictional demonstration.",
+    "canonicalUrl": null
+  },
+  "demo": {
+    "showPreviewNotice": true,
+    "expiresAt": null
+  }
+}
